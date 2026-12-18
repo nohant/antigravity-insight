@@ -1,0 +1,46 @@
+# antigravity-insight
+
+Generate interactive HTML usage reports from your local **Antigravity** conversation transcripts (`~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl`) — tokens, cache hit rate, models, tools, errors, active days, hourly activity, wins, and friction.
+
+Zero external dependencies (Python 3 standard library only). Inspired by [atani/gemini-insights](https://github.com/atani/gemini-insights).
+
+## Features
+
+- **Native Antigravity parsing:** scans local `transcript.jsonl` logs read-only and offline (no network calls, no raw chat text saved in `stats.json`).
+- **Usage & cost telemetry:** tracks sessions, active days, user messages, assistant turns, tool calls, non-zero exit codes, token totals (`input_tokens`, `cache_read_tokens`, `output_tokens`), **cache hit %**, and per-model breakdowns.
+- **Zero-JS HTML charts:** standalone dark-theme report with pure HTML/CSS bars for top tools and **Activity by Hour (UTC)**.
+- **Safe rendering:** escapes all dynamic fields (`html.escape`) before writing HTML.
+- **Smart browser preview (`/insight`):** opens `report.html` directly in your system browser by default (no background server). If no display/GUI browser is available (e.g. sandboxed or headless), falls back to a temporary local server on `http://127.0.0.1:8765/report.html` and opens it in Antigravity's built-in browser (since Antigravity treats `file://` URLs as searches).
+
+## Install as an Antigravity skill (`/insight`)
+
+```bash
+mkdir -p ~/.gemini/config/skills/insight
+cp -r SKILL.md scripts ~/.gemini/config/skills/insight/
+```
+
+Then invoke `/insight` in any Antigravity chat.
+
+## CLI Usage
+
+```bash
+# 1. Collect stats from local transcripts
+python3 scripts/antigravity_insights.py collect --output ~/.gemini/usage-data/stats.json
+
+# 2. Render HTML report (insights.json is optional; omit --no-open to open in your system browser)
+python3 scripts/antigravity_insights.py render \
+  --stats ~/.gemini/usage-data/stats.json \
+  --insights ~/.gemini/usage-data/insights.json \
+  --output ~/.gemini/usage-data/report.html \
+  --no-open
+```
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## License
+
+MIT
