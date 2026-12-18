@@ -4,11 +4,13 @@ Generate interactive HTML usage reports from your local **Antigravity** conversa
 
 Zero external dependencies (Python 3 standard library only). Inspired by [atani/gemini-insights](https://github.com/atani/gemini-insights).
 
+![Antigravity Usage Insights report](docs/screenshot.png)
+
 ## Features
 
 - **Native Antigravity parsing:** scans local `transcript.jsonl` logs read-only and offline (no network calls, no raw chat text saved in `stats.json`).
-- **Usage & cost telemetry:** tracks sessions, active days, user messages, assistant turns, tool calls, non-zero exit codes, token totals (`input_tokens`, `cache_read_tokens`, `output_tokens`), **cache hit %**, and per-model breakdowns.
-- **Zero-JS HTML charts:** standalone dark-theme report with pure HTML/CSS bars for top tools and **Activity by Hour (UTC)**.
+- **Usage & cost telemetry:** tracks sessions, active days, `Msgs / Day`, streak, longest/average session duration, busiest day (UTC), user messages, assistant turns, tool calls, token totals (`input_tokens`, `cache_read_tokens`, `output_tokens`), **cache hit %**, and per-model breakdowns.
+- **Clean HTML report:** standalone dark-theme report with a **quick-jump TOC**, pure HTML/CSS bars for top tools, **Activity by Hour (UTC)**, a **Recent Sessions** table, **Copy** buttons for suggestions/`GEMINI.md` additions, and the exact saved file path shown in the header (useful when opened via Linux portal mounts).
 - **Safe rendering:** escapes all dynamic fields (`html.escape`) before writing HTML.
 - **Smart browser preview (`/insight`):** opens `report.html` directly in your system browser by default (no background server). If no display/GUI browser is available (e.g. sandboxed or headless), falls back to a temporary local server on `http://127.0.0.1:8765/report.html` and opens it in Antigravity's built-in browser (since Antigravity treats `file://` URLs as searches).
 

@@ -69,6 +69,10 @@ class TestAntigravityInsights(unittest.TestCase):
             self.assertEqual(stats["totals"]["tool_calls"], 3)
             self.assertEqual(stats["totals"]["errors"], 1)
             self.assertEqual(stats["days_active"], 2)
+            self.assertEqual(stats["msgs_per_day"], 1.0)
+            self.assertEqual(stats["longest_streak"], 2)
+            self.assertEqual(stats["longest_session_s"], 7.0)
+            self.assertEqual(stats["busiest_day"], {"date": "2026-01-01", "events": 4})
             self.assertEqual(stats["cache_hit_pct"], 62.5)
             self.assertEqual(stats["hours_utc"]["10"], 4)
             self.assertEqual(stats["hours_utc"]["21"], 2)
@@ -112,12 +116,18 @@ class TestAntigravityInsights(unittest.TestCase):
 
             insights_path = os.path.join(tmp, "insights.json")
             with open(insights_path, "w", encoding="utf-8") as f:
-                json.dump({"narrative": "<script>alert(1)</script>"}, f)
+                json.dump({"narrative": "<script>alert(1)</script>", "gemini_md_additions": ["Keep outputs short."]}, f)
             ai.render(stats_path, insights_path, report_path, no_open=True)
             with open(report_path, encoding="utf-8") as f:
                 html = f.read()
             self.assertNotIn("<script>alert(1)</script>", html)
             self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html)
+            self.assertIn("Msgs / Day", html)
+            self.assertIn("Recent Sessions", html)
+            self.assertIn("Longest Streak", html)
+            self.assertIn('class="toc"', html)
+            self.assertIn("copy-btn", html)
+            self.assertIn("Keep outputs short.", html)
 
 
 if __name__ == "__main__":
